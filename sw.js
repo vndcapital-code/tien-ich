@@ -1,21 +1,30 @@
 // Tự tạo bởi may-tinh-bi-mat/tools/make_shells.py – đừng sửa tay
-// Cho app chạy không cần mạng. Đổi VERSION mỗi lần cập nhật để máy khách tự nhận bản mới.
-const VERSION = 'ti-v1.9.6';
+// Mở app tức thì: mọi file lấy từ bộ nhớ trong máy (cùng 1 bản, không lẫn cũ/mới), không chờ mạng.
+// Bản mới được tải ngầm khi có mạng và dùng từ lần mở sau. Đổi VERSION (tools/release.py) mỗi lần cập nhật.
+const VERSION = 'ti-v1.9.7';
 const FILES = [
+  'ghi-chu/iphone/',
   'ghi-chu/iphone/index.html',
   'ghi-chu/iphone/manifest.webmanifest',
+  'ghi-chu/samsung/',
   'ghi-chu/samsung/index.html',
   'ghi-chu/samsung/manifest.webmanifest',
+  'ghi-chu/oppo/',
   'ghi-chu/oppo/index.html',
   'ghi-chu/oppo/manifest.webmanifest',
+  'ghi-chu/xiaomi/',
   'ghi-chu/xiaomi/index.html',
   'ghi-chu/xiaomi/manifest.webmanifest',
+  'nhac-nho/iphone/',
   'nhac-nho/iphone/index.html',
   'nhac-nho/iphone/manifest.webmanifest',
+  'nhac-nho/samsung/',
   'nhac-nho/samsung/index.html',
   'nhac-nho/samsung/manifest.webmanifest',
+  'nhac-nho/oppo/',
   'nhac-nho/oppo/index.html',
   'nhac-nho/oppo/manifest.webmanifest',
+  'nhac-nho/xiaomi/',
   'nhac-nho/xiaomi/index.html',
   'nhac-nho/xiaomi/manifest.webmanifest',
   '../may-tinh-bi-mat/./',
@@ -59,30 +68,37 @@ const FILES = [
   '../may-tinh-bi-mat/js/shells.js'
 ];
 
+const PREFIX = VERSION.replace(/v[\d.]+$/, '');          // '' (app Máy tính) hoặc 'ti-' (trang vỏ tien-ich)
+const OWN = new RegExp('^' + PREFIX + 'v\\d');           // chỉ dọn bộ nhớ của chính mình, không đụng của app kia
+
 self.addEventListener('install', e => {
-  // cache: 'reload' → luôn tải file mới từ máy chủ, không lấy bản cũ trong bộ nhớ đệm trình duyệt
+  // cache: 'reload' → tải thẳng từ máy chủ, cả bộ file cùng một bản
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && OWN.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Có mạng: lấy bản mới nhất rồi lưu lại. Mất mạng: dùng bản đã lưu.
+// Lấy ngay từ bộ nhớ trong máy; chỉ khi chưa có mới hỏi mạng
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(
-    // Hỏi lại máy chủ mỗi lần (không dùng bản cũ trong bộ nhớ đệm) → không bị lẫn file cũ với file mới
-    fetch(e.request.mode === 'navigate' ? e.request : new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }))
-      .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('../may-tinh-bi-mat/index.html')))
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(VERSION);
+    const hit = await c.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res.ok && req.mode !== 'navigate') c.put(req, res.clone());
+      return res;
+    } catch {
+      return (await caches.match(req, { ignoreSearch: true })) || Response.error();
+    }
+  })());
 });
 
 // Bấm vào thông báo lời nhắc → mở lại app
