@@ -1,6 +1,6 @@
 // Tự tạo bởi may-tinh-bi-mat/tools/make_shells.py – đừng sửa tay
 // Cho app chạy không cần mạng. Đổi VERSION mỗi lần cập nhật để máy khách tự nhận bản mới.
-const VERSION = 'ti-v1.9.5';
+const VERSION = 'ti-v1.9.6';
 const FILES = [
   'ghi-chu/iphone/index.html',
   'ghi-chu/iphone/manifest.webmanifest',
