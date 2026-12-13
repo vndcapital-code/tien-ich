@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Nhắc nhở",
+  "short_name": "Nhắc nhở",
+  "description": "Nhắc nhở",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F7F7",
+  "theme_color": "#F7F7F7",
+  "icons": [
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/remind-xiaomi-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/remind-xiaomi-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/remind-xiaomi-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

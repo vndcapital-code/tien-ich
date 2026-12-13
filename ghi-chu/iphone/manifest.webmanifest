@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Ghi chú",
+  "short_name": "Ghi chú",
+  "description": "Ghi chú",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
+  "icons": [
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/notes-iphone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/notes-iphone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../../may-tinh-bi-mat/icons/shell/notes-iphone-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
