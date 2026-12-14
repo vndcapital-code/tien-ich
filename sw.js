@@ -1,7 +1,7 @@
 // Tự tạo bởi may-tinh-bi-mat/tools/make_shells.py – đừng sửa tay
 // Mở app tức thì: mọi file lấy từ bộ nhớ trong máy (cùng 1 bản, không lẫn cũ/mới), không chờ mạng.
 // Bản mới được tải ngầm khi có mạng và dùng từ lần mở sau. Đổi VERSION (tools/release.py) mỗi lần cập nhật.
-const VERSION = 'ti-v1.9.10';
+const VERSION = 'ti-v1.9.11';
 const FILES = [
   'ghi-chu/iphone/',
   'ghi-chu/iphone/index.html',
@@ -37,6 +37,7 @@ const FILES = [
   '../may-tinh-bi-mat/js/calc.js',
   '../may-tinh-bi-mat/js/totp.js',
   '../may-tinh-bi-mat/js/vaultcrypto.js',
+  '../may-tinh-bi-mat/js/xlsx.js',
   '../may-tinh-bi-mat/js/jsQR.js',
   '../may-tinh-bi-mat/js/qrcode.js',
   '../may-tinh-bi-mat/icons/icon-192.png',
