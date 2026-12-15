@@ -1,7 +1,7 @@
 // Tự tạo bởi may-tinh-bi-mat/tools/make_shells.py – đừng sửa tay
 // Mở app tức thì: mọi file lấy từ bộ nhớ trong máy (cùng 1 bản, không lẫn cũ/mới), không chờ mạng.
 // Bản mới được tải ngầm khi có mạng và dùng từ lần mở sau. Đổi VERSION (tools/release.py) mỗi lần cập nhật.
-const VERSION = 'ti-v1.9.13';
+const VERSION = 'ti-v1.10.0';
 const FILES = [
   'ghi-chu/iphone/',
   'ghi-chu/iphone/index.html',
